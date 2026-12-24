@@ -31,18 +31,7 @@ class MedianFinder:
             return ((-self.maxHeap[0] + self.minHeap[0])/ 2)
         else:
             return -self.maxHeap[0]
-        '''
-        4, 1, 6, 7, 5
-        1, 4,5   6, 7
-        max Heap, min Heap
-        if odd, access top node of max Heap
-        if even, access top nodes from both heaps
-        if maxHeap[0] > minHeap[0]:
-            swap the elements
-        if len(maxHeap) > len(minHeap) + 1:
-            pop top elment from maxHeap, add to minHeap
-        '''
-
+        
 
 # Your MedianFinder object will be instantiated and called as such:
 # obj = MedianFinder()
