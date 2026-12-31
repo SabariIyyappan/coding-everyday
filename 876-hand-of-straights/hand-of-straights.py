@@ -1,27 +1,24 @@
 from collections import Counter
-import heapq
 
 class Solution:
     def isNStraightHand(self, hand: list[int], groupSize: int) -> bool:
+
         if len(hand) % groupSize != 0:
             return False
-
+ 
         count = Counter(hand)
-        min_heap = list(count.keys())
-        heapq.heapify(min_heap)
 
-        while min_heap:
-            first = min_heap[0]
+        for num in sorted(count):
+            if count[num] > 0:
+                freq = count[num]
 
-            for card in range(first, first + groupSize):
-                if count[card] == 0:
-                    return False
-
-                count[card] -= 1
-
-                if count[card] == 0:
-                    if card != min_heap[0]:
+                for i in range(groupSize):
+                    if count[num + i] < freq:
                         return False
-                    heapq.heappop(min_heap)
-
+                    
+                    count[num + i] -= freq
+        
         return True
+
+
+        
